@@ -977,7 +977,7 @@ const HOW = {
   4: ['Every dose counts', [['scale', 'Weigh', 'the patient'], ['pill', 'Count', 'the tablets'], ['eye', 'Watch', 'until swallowed'], ['stop', 'Act', 'on side effects']], 'The dose chart is on the wall beside the tablets. Red signs are urgent.'],
   5: ['Find everyone who shares his air', [['talk', 'Talk', 'to each person'], ['home', 'Decide', 'what kind of contact'], ['line', 'Lead', 'them in a line'], ['check', 'Check', 'at the clinic']], 'Household contacts need their notice within 24 hours. Start at his house.'] };
 /* play counter and Top 10. All of it is optional: with no internet, or if Google is slow, the game plays as usual */
-const GS = window.GAMEAPI || 'https://script.google.com/macros/s/AKfycbzZ_LjilaHoJXT2EFjoL_7T5mvohQ5mBXKKBNSQHuTJSd7LpU8koRIjfgrZIPebEDjO3g/exec';
+const GS = window.GAMEAPI || 'https://script.google.com/macros/s/AKfycbyNgUijUCSEprMgRzV51t5Uf8tSQ9TXB3061hJv5WcUEi21VfKppFjSo3dyuAZ4vgWqkg/exec';
 const net = async (o, q) => { const c = new AbortController(), h = setTimeout(() => c.abort(), 20000); try { const x = await fetch(GS + (q || ''), o ? { method: 'POST', body: JSON.stringify(o), credentials: 'omit', signal: c.signal } : { credentials: 'omit', signal: c.signal }); return await x.json(); } catch (e) { return { error: 'offline' }; } finally { clearTimeout(h); } };
 let ticket = null, TOP = null, asked = null, topL = 1, memo = ''; try { memo = localStorage.getItem('kliniktb_name') || ''; } catch (e) { } const nick0 = () => memo;
 function begun() { const l = lv; ticket = net({ a: 'start', l }).then(x => x.k || null); $('bd').hidden = true; }
